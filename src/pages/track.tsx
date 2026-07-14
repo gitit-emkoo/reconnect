@@ -10,7 +10,6 @@ import useAuthStore from '../store/authStore';
 
 const Container = styled(BaseContainer)`
   background-color: #f6f8fb;
-  padding: 2rem;
   font-family: 'Pretendard', sans-serif;
   color: #222;
 `;
@@ -124,7 +123,7 @@ const TrackPage: React.FC = () => {
   return (
     <>
       <Header title="감정 일기 분석 리포트" />
-      <BackButton />
+      <BackButton fallbackTo="/my" />
       <Container>
         <Wrap>
           <Emoji>🔒</Emoji>

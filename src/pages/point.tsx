@@ -7,7 +7,6 @@ import NavigationBar from '../components/NavigationBar';
 
 const Container = styled(BaseContainer)`
   background-color: #f5f7fb;
-  padding: 2rem;
   font-family: 'Pretendard', sans-serif;
   color: #222;
 `;

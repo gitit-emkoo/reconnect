@@ -9,7 +9,7 @@ import { ReactComponent as MyIcon } from '../assets/Icon_My.svg';
 
 const NavContainer = styled.nav`
   position: fixed;
-  bottom: env(safe-area-inset-bottom, 0px);
+  bottom: 0;
   left: 0;
   right: 0;
   display: flex;

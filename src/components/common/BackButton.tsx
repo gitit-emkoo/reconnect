@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
 const Button = styled.button`
@@ -41,17 +41,16 @@ interface BackButtonProps {
 
 const BackButton: React.FC<BackButtonProps> = ({ onClick, className, fallbackTo }) => {
   const navigate = useNavigate();
-  const location = useLocation();
 
   const handleClick = () => {
     if (onClick) {
       onClick();
     } else {
-      // React Router의 히스토리 상태를 확인
-      const hasRouterHistory = location.key !== 'default';
+      // 브라우저 히스토리 길이 확인
+      const hasHistory = window.history.length > 1;
       
-      if (hasRouterHistory) {
-        // React Router 히스토리가 있으면 뒤로가기
+      if (hasHistory) {
+        // 브라우저 히스토리가 있으면 뒤로가기
         navigate(-1);
       } else if (fallbackTo) {
         // 폴백 경로가 지정되어 있으면 해당 경로로

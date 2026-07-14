@@ -104,26 +104,19 @@ const GlobalStyle = createGlobalStyle`
   }
   
   html {
-    /* OS 텍스트 크기 변경과 관계없이 레이아웃 안정화 */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    /* 웹뷰 전체 화면 지원 */
     height: 100%;
     overflow-x: hidden;
-    /* 초기 edge-to-edge 미적용 시 검정 하단 노출 방지 */
     background-color: #fafafa;
   }
   
   #root {
     height: 100%;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    padding-left: env(safe-area-inset-left, 0px);
-    padding-right: env(safe-area-inset-right, 0px);
     box-sizing: border-box;
   }
   
-  /* 웹뷰 최적화 */
+  /* 모바일 스크롤 최적화 */
   @media screen and (max-width: 768px) {
     body {
       -webkit-overflow-scrolling: touch;
@@ -132,25 +125,8 @@ const GlobalStyle = createGlobalStyle`
   }
   
   /* 스크롤 최적화 */
-  html {
-    scroll-behavior: auto; /* 부드러운 스크롤 비활성화로 즉시 이동 */
-  }
-  
-  body {
+  html, body, * {
     scroll-behavior: auto;
-  }
-  
-  /* 페이지 전환 시 스크롤 위치 초기화 보장 */
-  * {
-    scroll-behavior: auto;
-  }
-  
-  /* 모바일에서 스크롤 성능 최적화 */
-  @media screen and (max-width: 768px) {
-    html, body {
-      -webkit-overflow-scrolling: touch;
-      scroll-behavior: auto;
-    }
   }
 `;
 

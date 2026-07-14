@@ -25,7 +25,6 @@ import { useChallengeNotifications } from './hooks/useChallengeNotifications';
 import { useEmotionCardNotifications } from './hooks/useEmotionCardNotifications';
 import { fetchReceivedMessages } from './pages/EmotionCard';
 import { useQuery } from '@tanstack/react-query';
-import { initializeWebViewOptimization } from './utils/webview';
 import { initializeAppleSignIn } from './utils/socialAuth';
 import { setAuthToken } from './utils/cookies';
 
@@ -49,7 +48,6 @@ import EmotionDiary from "./pages/EmotionDiary";
 import ChallengePage from "./pages/ChallengePage";
 import Report from "./pages/Report";
 import ContentCenter from "./pages/ContentCenter";
-import Calendar from "./pages/Calendar";
 import Community from "./pages/Community";
 import MyPage from "./pages/MyPage";
 import ExpertPage from "./pages/ExpertPage";
@@ -411,8 +409,6 @@ MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
     
     console.log("checkAuth");
     checkAuth();
-    // 웹뷰 최적화 초기화
-    initializeWebViewOptimization();
     // Apple ID 로그인 초기화
     initializeAppleSignIn();
   }, [checkAuth]);
@@ -486,7 +482,6 @@ const AppRoutes = () => {
             <Route path="/content-admin" element={<ProtectedRoute><ContentAdmin /></ProtectedRoute>} />
             <Route path="/user-admin" element={<ProtectedRoute><UserAdmin /></ProtectedRoute>} />
             <Route path="/invite" element={<ProtectedRoute><Invite /></ProtectedRoute>} />
-            <Route path="/calendar" element={<ProtectedRoute><Calendar /></ProtectedRoute>} />
             <Route path="/community" element={<ProtectedRoute><Community /></ProtectedRoute>} />
             <Route path="/community/new" element={<ProtectedRoute><PostWritePage /></ProtectedRoute>} />
             <Route path="/community/:id/edit" element={<ProtectedRoute><PostEditPage /></ProtectedRoute>} />

@@ -11,7 +11,6 @@ import axiosInstance from '../api/axios';
 
 const Container = styled(BaseContainer)`
   background-color: #f9fafb;
-  padding: 2rem;
 `;
 
 const HeaderSection = styled.div`

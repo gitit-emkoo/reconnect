@@ -11,10 +11,10 @@ import LeftActive from '../assets/DirectionLeftActive.svg?url';
 import LeftInactive from '../assets/DirectionLeftInactive.svg?url';
 import RightActive from '../assets/DirectionRightActive.svg?url';
 import RightInactive from '../assets/DirectionRightInactive.svg?url';
+import { Container as BaseContainer } from '../styles/CommonStyles';
 
-const Container = styled.div`
+const Container = styled(BaseContainer)`
   background-color: white;
-  padding: 1.25rem 1rem 2rem;
 `;
 
 const CountBadge = styled.span`
